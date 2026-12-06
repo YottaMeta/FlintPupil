@@ -31,15 +31,15 @@ FlintPupil 在你的服务器本机采集主机与 Web 访问数据，识别针�
 从 [Releases](../../releases) 下载社区版交付包，校验后安装：
 
 ```bash
-# 1. 下载（以 v0.18.7 为例）
-curl -LO https://github.com/YottaMeta/FlintPupil/releases/download/v0.18.7/FlintPupil-community-0.18.7-linux-amd64.tar.gz
+# 1. 下载（以 v0.18.9 为例）
+curl -LO https://github.com/YottaMeta/FlintPupil/releases/download/v0.18.9/FlintPupil-community-0.18.9-linux-amd64.tar.gz
 
 # 2. 校验
-sha256sum -c FlintPupil-community-0.18.7-linux-amd64.tar.gz.sha256
+sha256sum -c FlintPupil-community-0.18.9-linux-amd64.tar.gz.sha256
 
 # 3. 解压并安装
-tar xzf FlintPupil-community-0.18.7-linux-amd64.tar.gz
-cd FlintPupil-community-0.18.7-linux-amd64
+tar xzf FlintPupil-community-0.18.9-linux-amd64.tar.gz
+cd FlintPupil-community-0.18.9-linux-amd64
 sudo ./install.sh
 ```
 
@@ -63,19 +63,19 @@ sudo ./install.sh [选项]
 2. 进入「节点管理 → 接入新节点」生成接入命令，在被监控主机上以 root 执行；
 3. 社区版最多接入 **1 个节点**。
 
-完整步骤见 [安装手册](docs/安装手册-0.18.7.md)。
+完整步骤见 [安装手册](docs/安装手册-0.18.9.md)。
 
 ## Gitee 镜像（分卷下载）
 
 Gitee 单附件上限 100 MB，社区包在 Gitee 以 3 个分卷发布；下载后合并并校验：
 
 ```bash
-BASE=https://gitee.com/yottameta/flint-pupil/releases/download/v0.18.7
+BASE=https://gitee.com/yottameta/flint-pupil/releases/download/v0.18.9
 for i in 00 01 02; do
-  curl -LO "$BASE/FlintPupil-community-0.18.7-linux-amd64.tar.gz.part$i"
+  curl -LO "$BASE/FlintPupil-community-0.18.9-linux-amd64.tar.gz.part$i"
 done
-cat FlintPupil-community-0.18.7-linux-amd64.tar.gz.part0* > FlintPupil-community-0.18.7-linux-amd64.tar.gz
-sha256sum -c FlintPupil-community-0.18.7-linux-amd64.tar.gz.sha256
+cat FlintPupil-community-0.18.9-linux-amd64.tar.gz.part0* > FlintPupil-community-0.18.9-linux-amd64.tar.gz
+sha256sum -c FlintPupil-community-0.18.9-linux-amd64.tar.gz.sha256
 ```
 
 分卷各自的校验值见 [SHA256SUMS.parts](SHA256SUMS.parts)；合并后的整包校验值与 GitHub 一致。
